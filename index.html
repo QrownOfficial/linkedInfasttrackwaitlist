@@ -316,7 +316,9 @@
     border-radius: 4px;
     display: block;
     margin: 0 auto 20px;
-    border: 1px solid var(--white-line);
+    border: 1px solid rgba(255, 212, 59, 0.45);
+    box-shadow: 0 0 0 1px rgba(255, 212, 59, 0.25),
+                0 0 24px rgba(255, 212, 59, 0.28);
   }
 
   .story-creator .creator-name {
@@ -809,6 +811,12 @@
     box-shadow: 0 10px 28px rgba(255, 212, 59, 0.4);
   }
 
+  .confirm-branding {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--white-line);
+  }
+
   /* ============================================
      FOOTER
      ============================================ */
@@ -966,7 +974,7 @@
 
     <p class="statement reveal-left">I might have developed one of the fastest ways to grow on LinkedIn and build an engaged community without relying on all the things I had initially found so off-putting about the platform.</p>
 
-    <p class="reveal">After an eventful journey building eBuya, I've decided to put it on pause for now and focus on my next chapter with Speedrun.</p>
+    <p class="reveal">After an eventful journey building eBuya, I've decided to put it on pause for now and focus on my next chapter with <span class="brand-mention">Speedrun</span>.</p>
 
     <p class="reveal">As I spent more time on LinkedIn, I began noticing something else.</p>
 
@@ -976,13 +984,13 @@
 
     <p class="reveal">I wanted to challenge the usual narratives, bring more strategy and substance into the space, and help people build personal brands that actually move the needle.</p>
 
-    <p class="reveal">That's part of what inspired me to found Speedrun.</p>
+    <p class="reveal">That's part of what inspired me to found <span class="brand-mention">Speedrun</span>.</p>
 
-    <p class="reveal">Speedrun is a digital ecosystem bringing together strategic services, practical education, and a community to help people and businesses build powerful brands, grow, and make more happen, faster.</p>
+    <p class="reveal"><span class="brand-mention">Speedrun</span> is a digital ecosystem bringing together strategic services, practical education, and a community to help people and businesses build powerful brands, grow, and make more happen, faster.</p>
 
     <p class="reveal">While the vision extends across brand-building and growth, we're starting with LinkedIn.</p>
 
-    <p class="reveal">And that's exactly what we're setting out to achieve with our first product, LinkedIn Fast Track.</p>
+    <p class="reveal">And that's exactly what we're setting out to achieve with our first product, <span class="brand-mention">LinkedIn Fast Track</span>.</p>
   </div>
 </section>
 
@@ -1143,9 +1151,9 @@
 </footer>
 
 <script>
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7G-yKqLczTFWbTcgVbGUbkMlljEgF9Vsm6r9AvwvnDGd-QlbNuXPUqFDp56EUFHsbXA/exec";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxCU5UAVJd8FJJDwD_o8_dU7nGmvjwCaluo_kR6s8-blu1sJyeePBetkqEOxEjhAhSrWg/exec";
 
-  const LAUNCH_DATE = "2026-10-30T23:59:59+01:00";
+  const LAUNCH_DATE = "2027-01-11T23:59:59+01:00";
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -1193,6 +1201,16 @@
   function tick() {
     const now = new Date();
     let diff = Math.max(0, launch - now);
+
+    if (diff === 0) {
+      const timerEl = document.getElementById("timer");
+      if (timerEl && !timerEl.dataset.launched) {
+        timerEl.dataset.launched = "1";
+        timerEl.innerHTML = '<p style="font-size:20px;font-weight:800;color:var(--yellow);">LinkedIn Fast Track is live.</p>';
+      }
+      return;
+    }
+
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     diff -= days * (1000 * 60 * 60 * 24);
     const hours = Math.floor(diff / (1000 * 60 * 60));
